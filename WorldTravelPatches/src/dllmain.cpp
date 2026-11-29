@@ -56,8 +56,8 @@ DWORD WINAPI Main()
 	PopZones::Patch();
 	spdlog::info("Patched PopZone / PopCycle.");
 
-	RockstarEditor::Patch();
-	spdlog::info("Patched Rockstar Editor.");
+	//RockstarEditor::Patch();
+	//spdlog::info("Patched Rockstar Editor.");
 
 	Water::Init();
 	spdlog::info("Patched Water.");
