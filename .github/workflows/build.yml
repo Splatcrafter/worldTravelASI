@@ -1,0 +1,23 @@
+name: Build WorldTravelPatches
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build WorldTravelPatches.asi
+        run: msbuild WorldTravelPatches/src/WorldTravelPatches.sln /p:Configuration=Release /p:Platform=x64 /p:WindowsTargetPlatformVersion=10.0
+
+      - name: Upload ASI
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorldTravelPatches-3095
+          path: "**/Release/*.asi"
